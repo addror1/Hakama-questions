@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ספר הקמות</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1a3d1f;
+    --green-mid: #2d6a35;
+    --green-light: #4a9e57;
+    --green-pale: #e8f5ea;
+    --green-subtle: #f4fbf5;
+    --accent: #f0a500;
+    --text: #1c2b1e;
+    --text-muted: #5a7360;
+    --border: #c8deca;
+    --bg: #ffffff;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(26,61,31,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: #f0f7f1;
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 100px;
+  }
+
+  /* Header */
+  .site-header {
+    background: var(--green-dark);
+    padding: 18px 20px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+  }
+  .site-header h1 {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+  .site-header p {
+    color: rgba(255,255,255,0.6);
+    font-size: 12px;
+    margin-top: 1px;
+  }
+  .progress-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.15);
+    margin-top: 10px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  /* Meta section */
+  .meta-section {
+    background: var(--bg);
+    margin: 12px 12px 0;
+    border-radius: var(--radius);
+    padding: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .meta-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .meta-grid .full { grid-column: 1 / -1; }
+  .field-group label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .field-group input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--green-subtle);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field-group input:focus { border-color: var(--green-light); background: #fff; }
+
+  /* Sections */
+  .sections-wrap { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+
+  .sec {
+    background: var(--bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: opacity 0.2s;
+  }
+  .sec.inactive { opacity: 0.55; }
+
+  .sec-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 14px;
+    cursor: pointer;
+    user-select: none;
+    gap: 10px;
+    background: var(--bg);
+    transition: background 0.15s;
+  }
+  .sec-header:active { background: var(--green-subtle); }
+
+  .sec-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+  .sec-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--green-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .sec-count {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+
+  .gate-toggle {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .gate-btn {
+    padding: 5px 13px;
+    font-size: 12px;
+    font-family: 'Heebo', sans-serif;
+    font-weight: 500;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .gate-btn.yes.active { background: var(--green-light); color: #fff; }
+  .gate-btn.no.active { background: #c0392b; color: #fff; }
+
+  .chevron {
+    color: var(--text-muted);
+    font-size: 11px;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .chevron.open { transform: rotate(180deg); }
+
+  /* Questions body */
+  .sec-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 4px 14px 10px;
+  }
+  .sec-body.open { display: block; }
+
+  .q-row {
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f5f1;
+  }
+  .q-row:last-child { border-bottom: none; }
+
+  .q-label {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.45;
+    margin-bottom: 7px;
+    font-weight: 400;
+  }
+
+  .opts-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .opt-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--green-subtle);
+    color: var(--text);
+    font-family: 'Heebo', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .opt-btn:active { transform: scale(0.96); }
+  .opt-btn.active {
+    background: var(--green-mid);
+    border-color: var(--green-mid);
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .ans-text {
+    width: 100%;
+    padding: 8px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--green-subtle);
+    resize: none;
+    outline: none;
+    line-height: 1.5;
+    transition: border-color 0.2s;
+  }
+  .ans-text:focus { border-color: var(--green-light); background: #fff; }
+
+  /* Export button */
+  .export-bar {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    z-index: 100;
+  }
+  .export-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--green-dark);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Heebo', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: -0.2px;
+    transition: background 0.2s;
+  }
+  .export-btn:active { background: var(--green-mid); }
+  .export-btn.copied { background: #27ae60; }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 20px 20px 0 0;
+    padding: 20px 18px 36px;
+    width: 100%;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .modal h2 { font-size: 16px; font-weight: 600; color: var(--text); }
+  .modal-text {
+    flex: 1;
+    overflow-y: auto;
+    background: var(--green-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 12px;
+    font-family: monospace;
+    white-space: pre-wrap;
+    line-height: 1.7;
+    color: var(--text);
+    direction: rtl;
+  }
+  .modal-actions { display: flex; gap: 10px; }
+  .modal-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Heebo', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .modal-btn.primary { background: var(--green-dark); color: #fff; }
+  .modal-btn.secondary { background: var(--green-pale); color: var(--green-dark); }
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <h1>📋 ספר הקמות</h1>
+  <p id="prog-text">מלא את פרטי הסיור</p>
+  <div class="progress-bar"><div class="progress-fill" id="pfill" style="width:0%"></div></div>
+</div>
+
+<div class="meta-section">
+  <div class="meta-title">פרטי פרויקט</div>
+  <div class="meta-grid">
+    <div class="field-group full">
+      <label>שם לקוח / פרויקט</label>
+      <input type="text" id="m-client" placeholder="שם הלקוח...">
+    </div>
+    <div class="field-group full">
+      <label>כתובת</label>
+      <input type="text" id="m-addr" placeholder="רחוב, עיר...">
+    </div>
+    <div class="field-group">
+      <label>תאריך הסיור</label>
+      <input type="date" id="m-date">
+    </div>
+    <div class="field-group">
+      <label>שם הממלא</label>
+      <input type="text" id="m-name" placeholder="שם...">
+    </div>
+  </div>
+</div>
+
+<div class="sections-wrap" id="sections-wrap"></div>
+
+<div class="export-bar">
+  <button class="export-btn" id="export-btn" onclick="openExport()">ייצא סיכום ↗</button>
+</div>
+
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h2>סיכום סיור – מוכן לשיתוף</h2>
+    <div class="modal-text" id="modal-text"></div>
+    <div class="modal-actions">
+      <button class="modal-btn secondary" onclick="closeModal()">סגור</button>
+      <button class="modal-btn primary" onclick="copyText()">העתק הכל</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SECTIONS = [
+  {id:'general', title:'כללי', icon:'📷', gate:false, qs:[
+    {id:'video', label:'צולם וידאו + תמונות', type:'opts', opts:['כן','לא']},
+    {id:'measures', label:'נלקחו מידות של כל מה שרלוונטי', type:'opts', opts:['כן','לא']},
+    {id:'pro', label:'צריך איש מקצוע אחר לפני ההקמה?', type:'opts', opts:['כן – חשמלאי','כן – גז','כן – נקודת מים','כן – אחר','לא']},
+    {id:'pro_who', label:'אם כן – פרט מי ומה:', type:'text', showIf:{id:'pro', notVal:'לא'}},
+    {id:'access', label:'גישה – אפשר להעביר עגלה / עצים גדולים / אדניות?', type:'opts', opts:['כן','לא','חלקי']},
+    {id:'access_notes', label:'פרטי גישה (מעלית? מדרגות? רוחב מעבר?)', type:'text'},
+    {id:'clearance', label:'מה יש לפנות מהגינה?', type:'text'},
+    {id:'conveyor', label:'צריך מסוע?', type:'opts', opts:['כן','לא']},
+    {id:'dumpster', label:'צריך מכולת פינוי?', type:'opts', opts:['כן','לא']},
+  ]},
+  {id:'head', title:'ראש מערכת', icon:'🔧', gate:true, gateLabel:'מותקן ראש מערכת חדש?', qs:[
+    {id:'head_loc', label:'איפה מתקינים ראש מערכת?', type:'text'},
+    {id:'head_type', label:'איזה ראש מערכת?', type:'text'},
+    {id:'head_lines', label:'כמה קווים?', type:'text'},
+    {id:'head_valve', label:'איפה הברז הראשי? (לסגירת מים חיים)', type:'text'},
+    {id:'head_wifi', label:'רשת אינטרנט חזקה מספיק באזור ראש המערכת?', type:'opts', opts:['כן','לא','לא ידוע']},
+    {id:'head_wall', label:'צריך חיזוק קיר? איך?', type:'text'},
+  ]},
+  {id:'fertilizer', title:'מדשנת', icon:'🌿', gate:true, gateLabel:'יש/מתקינים מדשנת?', qs:[
+    {id:'fert_install', label:'מתקינים?', type:'opts', opts:['כן','לא']},
+    {id:'fert_size', label:'גודל מיכל למדשנת?', type:'text'},
+  ]},
+  {id:'water', title:'נקודת מים', icon:'💧', gate:false, qs:[
+    {id:'water_loc', label:'איפה הברז בגג/מרפסת?', type:'text'},
+    {id:'water_type', label:'איזה ברז יש? קוטר?', type:'text'},
+    {id:'water_photo', label:'צולמה תמונה של סביבת הברז?', type:'opts', opts:['כן','לא']},
+    {id:'water_hose', label:'צינור גינה', type:'opts', opts:['יש','אין – מתקינים','אין – לא צריך']},
+  ]},
+  {id:'electric', title:'חשמל', icon:'⚡', gate:false, qs:[
+    {id:'elec_loc', label:'איפה נקודות החשמל?', type:'text'},
+  ]},
+  {id:'irrigation', title:'השקייה', icon:'🚿', gate:true, gateLabel:'יש פרויקט השקייה?', qs:[
+    {id:'irr_pipe', label:'צינור 16', type:'opts', opts:['שחור','לבן']},
+    {id:'irr_lines', label:'כמה קווים?', type:'text'},
+    {id:'irr_route', label:'מה המתווה? יש הפרעות?', type:'text'},
+    {id:'irr_type', label:'סוג', type:'opts', opts:['לנדליין','עכבישים','טפטוף 16','שילוב']},
+    {id:'irr_5mm', label:'צריך צינורית 5 מ״מ?', type:'opts', opts:['כן','לא']},
+    {id:'irr_landline', label:'סוג לנדליין', type:'opts', opts:['לבן','עיוור','לא צריך']},
+    {id:'irr_drip', label:'טפטפות – כמה ל״ש?', type:'text'},
+  ]},
+  {id:'drainage', title:'ניקוזים', icon:'🕳️', gate:true, gateLabel:'יש ניקוזים לטפל בהם?', qs:[
+    {id:'dr_pipe', label:'צינור 20', type:'opts', opts:['לבן','שחור']},
+    {id:'dr_exists', label:'יש ניקוז מהאדניות?', type:'opts', opts:['יש','אין']},
+    {id:'dr_type', label:'איזה ניקוז קיים?', type:'text'},
+    {id:'dr_pos', label:'מיקום הניקוז במיכל? איזה פאה?', type:'text'},
+    {id:'dr_install', label:'אם אין – איזה ניקוז מתקינים? (מכלול + מחברים)', type:'text'},
+    {id:'dr_roof', label:'איפה הניקוז של הגג/מרפסת?', type:'text'},
+    {id:'dr_geo', label:'צריך יריעה גיאוטכנית?', type:'opts', opts:['כן','לא']},
+  ]},
+  {id:'conduit', title:'תעלות הסתרה', icon:'📦', gate:true, gateLabel:'יש תעלות הסתרה?', qs:[
+    {id:'cond_size', label:'מידת תעלה?', type:'text'},
+    {id:'cond_pipes', label:'כמה צינורות בכל מקטע?', type:'text'},
+    {id:'cond_meters', label:'כמה מטר תעלות בסה״כ? (הערכה)', type:'text'},
+  ]},
+  {id:'planters', title:'מיכלים / אדניות', icon:'🪴', gate:true, gateLabel:'יש מיכלים/אדניות בפרויקט?', qs:[
+    {id:'pl_type', label:'איזה מיכלים/אדניות?', type:'text'},
+    {id:'pl_count', label:'כמה?', type:'text'},
+    {id:'pl_size', label:'מידות?', type:'text'},
+    {id:'pl_drain', label:'יש ניקוז?', type:'opts', opts:['יש','אין']},
+    {id:'pl_empty', label:'צריך לרוקן מיכלים/אדניות ישנות?', type:'opts', opts:['כן','לא']},
+    {id:'pl_green', label:'יש התעסקות עם גרין רוף?', type:'opts', opts:['כן','לא']},
+    {id:'pl_inspect', label:'גלילי ביקורת – מידות ומיקום באדנית', type:'text'},
+  ]},
+  {id:'build', title:'בניית מיכלים', icon:'🪵', gate:true, gateLabel:'בונים מיכלים בפרויקט?', qs:[
+    {id:'bld_count', label:'כמה מיכלים?', type:'text'},
+    {id:'bld_size', label:'מידות', type:'text'},
+    {id:'bld_sheet', label:'יריעה?', type:'opts', opts:['כן','לא']},
+    {id:'bld_strips', label:'לייסטים?', type:'opts', opts:['כן','לא']},
+    {id:'bld_wood', label:'קונסטרוקציה מעץ? קורות?', type:'opts', opts:['כן','לא']},
+    {id:'bld_oil', label:'צביעה בשמן דק?', type:'opts', opts:['כן','לא']},
+    {id:'bld_screws', label:'סוגי ברגים?', type:'text'},
+    {id:'bld_obs', label:'יש הפרעות בתוואי?', type:'opts', opts:['כן','לא']},
+    {id:'bld_drain_loc', label:'הכנת ניקוז? מיקום?', type:'text'},
+  ]},
+  {id:'substrate', title:'מצעים', icon:'🌱', gate:true, gateLabel:'יש פרויקט מצעים/שתילה?', qs:[
+    {id:'sub_tuf', label:'טוף גס?', type:'opts', opts:['כן','לא']},
+    {id:'sub_mix', label:'סוג מצע', type:'opts', opts:['תערובת שתילה','פרלייט + טוף גרוס']},
+    {id:'sub_feed', label:'מה ההזנה? (פרפקט, קומפוסט, בוקאשי)', type:'text'},
+    {id:'sub_qty', label:'כמויות של כל מצע?', type:'text'},
+  ]},
+  {id:'trees', title:'עצים', icon:'🌳', gate:true, gateLabel:'יש עצים בפרויקט?', qs:[
+    {id:'tr_paste', label:'משחת עצים – כולל? כמה עצים?', type:'text'},
+    {id:'tr_tie', label:'קשירות – יש לאן?', type:'opts', opts:['כן','לא']},
+    {id:'tr_drill', label:'קידוח בקיר? דיבלים + וו לולאה?', type:'opts', opts:['כן','לא']},
+  ]},
+  {id:'trellis', title:'הדליות', icon:'🌾', gate:true, gateLabel:'יש הדליות בפרויקט?', qs:[
+    {id:'tr2_loc', label:'מיקום הדליות?', type:'text'},
+    {id:'tr2_fix', label:'חיזוק לקיר/קרקע?', type:'opts', opts:['כן','לא']},
+    {id:'tr2_wire', label:'חוט', type:'opts', opts:['פשתן','דיג']},
+    {id:'tr2_metal', label:'הדליית חוט מתכת מגולוון + ג׳מבו לולאה + חבקים + מותחנים?', type:'opts', opts:['כן','לא']},
+  ]},
+  {id:'hydro', title:'הידרו', icon:'🔬', gate:true, gateLabel:'יש מערכת הידרו?', qs:[
+    {id:'hy_pump', label:'צריך משאבת אוויר?', type:'opts', opts:['כן','לא']},
+    {id:'hy_pump_type', label:'איזה משאבה?', type:'text', showIf:{id:'hy_pump', val:'כן'}},
+    {id:'hy_water_con', label:'מה החיבור להזנת המים?', type:'text'},
+    {id:'hy_ec', label:'ללקוח מדידי מוליכות וחומציות?', type:'opts', opts:['כן','לא']},
+    {id:'hy_fert', label:'ללקוח דשן להידרו וחומצה זרחתית?', type:'opts', opts:['כן','לא']},
+    {id:'hy_source', label:'שתילות הידרו', type:'opts', opts:['מהמחסן','מסטרטרים']},
+    {id:'hy_cups', label:'גביעים', type:'opts', opts:['לבנים','שחורות']},
+    {id:'hy_medium', label:'מדיה', type:'opts', opts:['הידרוטון','טוף','שניהם']},
+  ]},
+];
+
+const answers = {};
+const gateState = {};
+
+function init() {
+  document.getElementById('m-date').value = new Date().toISOString().split('T')[0];
+  renderSections();
+  updateProgress();
+}
+
+function renderSections() {
+  const wrap = document.getElementById('sections-wrap');
+  wrap.innerHTML = '';
+  SECTIONS.forEach(sec => {
+    const isOpen = answers['_open_' + sec.id];
+    const gVal = gateState[sec.id];
+    const inactive = sec.gate && gVal !== 'כן';
+
+    const div = document.createElement('div');
+    div.className = 'sec' + (inactive ? ' inactive' : '');
+
+    // Header
+    const hdr = document.createElement('div');
+    hdr.className = 'sec-header';
+
+    const left = document.createElement('div');
+    left.className = 'sec-left';
+
+    const icon = document.createElement('div');
+    icon.className = 'sec-icon';
+    icon.textContent = sec.icon;
+
+    const info = document.createElement('div');
+    const t = document.createElement('div');
+    t.className = 'sec-title';
+    t.textContent = sec.title;
+    const filled = countSectionFilled(sec);
+    const c = document.createElement('div');
+    c.className = 'sec-count';
+    c.textContent = filled > 0 ? `${filled} שדות מולאו` : sec.gate ? (sec.gateLabel || '') : 'נושא קבוע';
+    info.appendChild(t);
+    info.appendChild(c);
+    left.appendChild(icon);
+    left.appendChild(info);
+
+    hdr.appendChild(left);
+
+    if (sec.gate) {
+      const toggle = document.createElement('div');
+      toggle.className = 'gate-toggle';
+      toggle.onclick = e => e.stopPropagation();
+      ['כן','לא'].forEach(v => {
+        const b = document.createElement('button');
+        b.className = 'gate-btn ' + (v === 'כן' ? 'yes' : 'no') + (gVal === v ? ' active' : '');
+        b.textContent = v;
+        b.onclick = (e) => { e.stopPropagation(); setGate(sec.id, v); };
+        toggle.appendChild(b);
+      });
+      hdr.appendChild(toggle);
+    }
+
+    if (!inactive) {
+      const chev = document.createElement('span');
+      chev.className = 'chevron' + (isOpen ? ' open' : '');
+      chev.textContent = '▼';
+      hdr.appendChild(chev);
+      hdr.onclick = () => {
+        answers['_open_' + sec.id] = !isOpen;
+        renderSections();
+        updateProgress();
+      };
+    }
+
+    div.appendChild(hdr);
+
+    // Body
+    if (!inactive && isOpen) {
+      const body = document.createElement('div');
+      body.className = 'sec-body open';
+
+      sec.qs.forEach(q => {
+        if (q.showIf) {
+          const dv = answers[q.showIf.id];
+          if (q.showIf.val && dv !== q.showIf.val) return;
+          if (q.showIf.notVal && dv === q.showIf.notVal) return;
+        }
+
+        const qr = document.createElement('div');
+        qr.className = 'q-row';
+
+        const lbl = document.createElement('div');
+        lbl.className = 'q-label';
+        lbl.textContent = q.label;
+        qr.appendChild(lbl);
+
+        if (q.type === 'opts') {
+          const row = document.createElement('div');
+          row.className = 'opts-row';
+          q.opts.forEach(opt => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn' + (answers[q.id] === opt ? ' active' : '');
+            b.textContent = opt;
+            b.onclick = () => { answers[q.id] = opt; renderSections(); updateProgress(); };
+            row.appendChild(b);
+          });
+          qr.appendChild(row);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.className = 'ans-text';
+          ta.rows = 2;
+          ta.value = answers[q.id] || '';
+          ta.placeholder = 'הקלד כאן...';
+          ta.oninput = e => { answers[q.id] = e.target.value; updateProgress(); };
+          qr.appendChild(ta);
+        }
+
+        body.appendChild(qr);
+      });
+
+      div.appendChild(body);
+    }
+
+    wrap.appendChild(div);
+  });
+}
+
+function setGate(secId, val) {
+  gateState[secId] = val;
+  answers['_open_' + secId] = val === 'כן';
+  renderSections();
+  updateProgress();
+}
+
+function countSectionFilled(sec) {
+  if (sec.gate && gateState[sec.id] !== 'כן') return 0;
+  return sec.qs.filter(q => answers[q.id] && String(answers[q.id]).trim()).length;
+}
+
+function updateProgress() {
+  let total = 0, filled = 0;
+  SECTIONS.forEach(sec => {
+    if (sec.gate && gateState[sec.id] !== 'כן') return;
+    sec.qs.forEach(q => {
+      if (q.showIf) {
+        const dv = answers[q.showIf.id];
+        if (q.showIf.val && dv !== q.showIf.val) return;
+        if (q.showIf.notVal && dv === q.showIf.notVal) return;
+      }
+      total++;
+      if (answers[q.id] && String(answers[q.id]).trim()) filled++;
+    });
+  });
+  const pct = total ? Math.round(filled / total * 100) : 0;
+  document.getElementById('pfill').style.width = pct + '%';
+  document.getElementById('prog-text').textContent = `${filled} מתוך ${total} שדות מולאו (${pct}%)`;
+}
+
+function buildSummary() {
+  const client = document.getElementById('m-client').value || '—';
+  const addr = document.getElementById('m-addr').value || '—';
+  const date = document.getElementById('m-date').value || '—';
+  const name = document.getElementById('m-name').value || '—';
+
+  let out = `📋 ספר הקמות – סיכום סיור
+━━━━━━━━━━━━━━━━━━━━━━
+לקוח: ${client}
+כתובת: ${addr}
+תאריך: ${date}
+ממלא: ${name}
+━━━━━━━━━━━━━━━━━━━━━━\n`;
+
+  SECTIONS.forEach(sec => {
+    if (sec.gate && gateState[sec.id] !== 'כן') return;
+    out += `\n${sec.icon} ${sec.title.toUpperCase()}\n`;
+    sec.qs.forEach(q => {
+      if (q.showIf) {
+        const dv = answers[q.showIf.id];
+        if (q.showIf.val && dv !== q.showIf.val) return;
+        if (q.showIf.notVal && dv === q.showIf.notVal) return;
+      }
+      const v = answers[q.id];
+      out += `• ${q.label}: ${v && String(v).trim() ? v : '—'}\n`;
+    });
+  });
+
+  return out;
+}
+
+function openExport() {
+  document.getElementById('modal-text').textContent = buildSummary();
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+function copyText() {
+  const text = document.getElementById('modal-text').textContent;
+  navigator.clipboard.writeText(text).catch(() => {
+    const el = document.createElement('textarea');
+    el.value = text;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+  });
+  const btn = event.target;
+  btn.textContent = '✓ הועתק!';
+  setTimeout(() => { btn.textContent = 'העתק הכל'; }, 2000);
+}
+
+init();
+</script>
+</body>
+</html>
